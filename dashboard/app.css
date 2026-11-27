@@ -1,0 +1,67 @@
+:root {
+  --bg: #0b1220; --panel: #111c30; --panel2: #16233c; --line: #24365a;
+  --ink: #e8eef7; --muted: #9db0cc; --faint: #6b7f9f;
+  --accent: #2dd4a7; --accent-dim: #123f33; --amber: #f5b83d; --red: #f26d6d;
+  --radius: 10px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.top { padding: 28px 28px 8px; }
+.brand { font-size: 26px; font-weight: 800; letter-spacing: .14em; }
+.pulse { display: inline-block; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--accent); margin-right: 10px; box-shadow: 0 0 0 4px var(--accent-dim); }
+.tagline { color: var(--muted); margin: 6px 0 14px; font-size: 16px; }
+.stats { display: flex; flex-wrap: wrap; gap: 10px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 8px 14px; font-size: 13px; color: var(--muted); }
+.stat b { color: var(--ink); font-size: 16px; display: block; }
+.model { margin: 14px 28px; padding: 14px 18px; background: var(--panel);
+  border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); }
+.model h2, .live h2 { margin: 0 0 6px; font-size: 15px; }
+.model p { margin: 0; color: var(--muted); font-size: 14px; }
+.controls { margin: 0 28px; display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.controls label { font-size: 12px; color: var(--faint); display: grid; gap: 4px; }
+.controls input, .controls select, .controls button {
+  background: var(--panel2); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 14px; }
+.controls input { min-width: 220px; }
+.controls button { cursor: pointer; }
+.controls button:hover { border-color: var(--accent); }
+.count { margin: 12px 28px 6px; color: var(--muted); font-size: 13px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px;
+  margin: 0 28px; align-items: start; }
+.table-wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--faint); font-size: 12px; text-transform: uppercase; letter-spacing: .05em;
+  position: sticky; top: 0; background: var(--panel); cursor: pointer; }
+tbody tr { cursor: pointer; }
+tbody tr:hover, tbody tr.sel { background: var(--panel2); }
+tbody tr.sel { box-shadow: inset 3px 0 0 var(--accent); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.pos { color: var(--accent); } .neg { color: var(--red); }
+.badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px;
+  border-radius: 20px; background: var(--accent-dim); color: var(--accent); margin-left: 6px; }
+.badge.watch { background: #3d2f10; color: var(--amber); }
+.detail { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 16px; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; }
+.detail h2 { margin: 0 0 2px; font-size: 18px; }
+.detail .sub { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+.detail .big { font-size: 24px; font-weight: 800; color: var(--accent); }
+.detail .big small { font-size: 12px; color: var(--faint); font-weight: 400; display: block; }
+.breakdown { width: 100%; font-size: 13px; margin: 10px 0; }
+.breakdown td { padding: 4px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.breakdown td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.detail h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--faint); margin: 12px 0 8px; }
+.detail ol { margin: 0; padding-left: 20px; }
+.detail li { margin-bottom: 7px; font-size: 13.5px; color: var(--ink); }
+.detail .hint { color: var(--muted); font-size: 13px; }
+.live { margin: 20px 28px; padding: 16px 18px; background: var(--panel);
+  border: 1px solid var(--line); border-radius: var(--radius); }
+.live p { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
+.live-list { columns: 2; margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+.live-list li { break-inside: avoid; margin-bottom: 4px; }
+.live-list b { color: var(--ink); font-weight: 600; }
+.foot { margin: 0 28px 28px; color: var(--faint); font-size: 12.5px; }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .detail { position: static; } }

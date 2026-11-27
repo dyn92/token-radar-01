@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="pulse" aria-hidden="true"></span>TOKEN RADAR</div>
+  <p class="tagline">Which protocol with no token recorded is worth farming next — and what to do about it.</p>
+  <div class="stats" id="stats" aria-live="polite"></div>
+</header>
+
+<section class="model" aria-label="How the value is worked out">
+  <h2>How the implied value is worked out</h2>
+  <p id="model-text">Implied value = TVL &times; the median market-cap-to-TVL multiple of token-bearing protocols in the same category (global median where a category has fewer than three peers) &times; a growth factor from the 7-day TVL change &times; an age factor for years tracked with no token recorded &times; a chain-breadth factor. Every multiple is capped at the 90th percentile of all peer ratios, so one thinly-traded peer cannot set the price. Nothing is scored from a name. A protocol is called <strong>pre-token</strong> only because DefiLlama records no token for it — that is a record, not proof it has none.</p>
+</section>
+
+<section class="controls" aria-label="Filter and sort the board">
+  <label>Search <input id="q" type="search" placeholder="protocol, category, chain…" autocomplete="off"></label>
+  <label>Category <select id="cat"><option value="">All categories</option></select></label>
+  <label>Chain <select id="chain"><option value="">All chains</option></select></label>
+  <label>Status <select id="status"><option value="">All rows</option><option value="watchlist">Watchlist only</option><option value="pre-token">Early finds only</option></select></label>
+  <label>Sort <select id="sort">
+    <option value="rank">Implied value (high first)</option>
+    <option value="tvl">TVL (high first)</option>
+    <option value="growth">7-day growth (high first)</option>
+    <option value="age">Longest with no token</option>
+    <option value="name">Name (A–Z)</option>
+  </select></label>
+  <button id="reset" type="button">Reset</button>
+</section>
+
+<p class="count" id="count" aria-live="polite"></p>
+
+<main class="layout">
+  <div class="table-wrap">
+    <table id="board">
+      <thead><tr>
+        <th data-sort="rank">#</th><th data-sort="name">Protocol</th><th>Category</th>
+        <th data-sort="tvl">TVL</th><th data-sort="growth">7d</th><th data-sort="age">No-token age</th>
+        <th data-sort="rank">Implied value</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <aside class="detail" id="detail" aria-live="polite"></aside>
+</main>
+
+<section class="live" aria-label="Already launched">
+  <h2>Already launched — not launch candidates</h2>
+  <p>These protocols already record a token, so they are not ranked as launches. They are the comparables the multiples come from: the 40 largest by TVL are listed here.</p>
+  <ul id="live-list" class="live-list"></ul>
+</section>
+
+<footer class="foot">
+  <p>Snapshot: DefiLlama protocols at or above $5,000,000 TVL, fetched <span id="asof"></span>. Watchlist floor: $50,000,000 TVL with no token recorded. The board's implied values are this radar's own claim, never make.fun's, and never a prediction that a token will be issued. Farm steps are a starting plan, not financial advice — check each protocol yourself before sending funds.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
